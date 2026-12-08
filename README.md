@@ -2,6 +2,8 @@
 
 **Real-time question coach for presentations and interviews (Windows desktop, Korean UI).**
 
+> Source available for review only; all rights reserved.
+
 LiveCue listens to a live talk through the PC microphone, transcribes it with Groq Whisper, and turns confirmed utterances into follow-up questions (presentation mode) or answer-direction cards grounded in the user's own registered experiences (interview mode). Every model output is checked locally against its source utterances and reference documents before it is shown; unsupported numbers or claims are held back instead of displayed.
 
 | Presentation mode (question stack) | Interview mode |
