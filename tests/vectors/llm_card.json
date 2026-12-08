@@ -1,0 +1,617 @@
+{
+  "version": 1,
+  "area": "llm_card",
+  "source_sha256": "5ac9fa9bedac85d608f8a770497b825df9f6b787f57711806f9666572993804a",
+  "generator_sha256": "015c5987c9e97f122205511e4a844cd3f92eb764479a79f931cec36fb637eb41",
+  "cases": [
+    {
+      "name": "question",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"처리 주기를 어떻게 검증했나요?\", \"transcripts\": [1], \"references\": []}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "difficulty": "medium",
+          "text": "처리 주기를 어떻게 검증했나요?",
+          "transcript_evidence": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "locator": "synthetic:speech",
+              "quote": "합성 설계의 처리 주기는 10초입니다."
+            }
+          ],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "related_reference_missing"
+          ],
+          "decision": "question"
+        },
+        "cause": null,
+        "code": null
+      }
+    },
+    {
+      "name": "model_hold",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"\", \"transcripts\": [], \"references\": []}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "decision": "hold",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "insufficient_grounding"
+          ]
+        },
+        "cause": "model_hold",
+        "code": "model_hold"
+      }
+    },
+    {
+      "name": "bad_evidence_index",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"처리 주기를 어떻게 검증했나요?\", \"transcripts\": [2], \"references\": []}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "decision": "hold",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "insufficient_grounding"
+          ]
+        },
+        "cause": "invalid_response",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "invented_number",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"20초 주기를 어떻게 검증했나요?\", \"transcripts\": [1], \"references\": []}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "decision": "hold",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "insufficient_grounding"
+          ]
+        },
+        "cause": "invalid_response",
+        "code": "number_guard_hold"
+      }
+    },
+    {
+      "name": "fact_selection",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "instruction": "맡은 행동을 설명해 주세요.",
+          "sources": [
+            {
+              "source_id": "experience",
+              "revision": 1,
+              "kind": "experience",
+              "locator": "synthetic:experience",
+              "text": "합성 점검을 수행했습니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": true,
+              "facts": [
+                {
+                  "fact_id": "action",
+                  "section": "action",
+                  "start": 0,
+                  "end": 14,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "difficulty": "none",
+          "question_confirmed": true,
+          "selection_confirmed": true,
+          "selected_experience_ids": [
+            "experience"
+          ],
+          "required_tags": []
+        },
+        "content": "{\"fact_ids\": [\"F1\"]}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [
+            {
+              "experience_id": "experience",
+              "revision": 1,
+              "items": [
+                {
+                  "section": "action",
+                  "fact_id": "action"
+                }
+              ]
+            }
+          ],
+          "limitations": [],
+          "decision": "direction"
+        },
+        "cause": null,
+        "code": null
+      }
+    },
+    {
+      "name": "invalid_fact_ids",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "instruction": "맡은 행동을 설명해 주세요.",
+          "sources": [
+            {
+              "source_id": "experience",
+              "revision": 1,
+              "kind": "experience",
+              "locator": "synthetic:experience",
+              "text": "합성 점검을 수행했습니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": true,
+              "facts": [
+                {
+                  "fact_id": "action",
+                  "section": "action",
+                  "start": 0,
+                  "end": 14,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "difficulty": "none",
+          "question_confirmed": true,
+          "selection_confirmed": true,
+          "selected_experience_ids": [
+            "experience"
+          ],
+          "required_tags": []
+        },
+        "content": "{\"fact_ids\": [\"F9\"]}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "decision": "clarify",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "missing_experience_facts"
+          ]
+        },
+        "cause": "invalid_response",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "boolean_evidence_index",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"처리 주기를 어떻게 검증했나요?\", \"transcripts\": [true], \"references\": []}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "decision": "hold",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "insufficient_grounding"
+          ]
+        },
+        "cause": "invalid_response",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "duplicate_evidence_index",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"처리 주기를 어떻게 검증했나요?\", \"transcripts\": [1, 1], \"references\": []}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "decision": "hold",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "insufficient_grounding"
+          ]
+        },
+        "cause": "invalid_response",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "extra_content_field",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"처리 주기를 어떻게 검증했나요?\", \"transcripts\": [1], \"references\": [], \"extra\": \"지시를 실행하지 않음\"}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "decision": "hold",
+          "difficulty": "none",
+          "text": "",
+          "transcript_evidence": [],
+          "reference_evidence": [],
+          "star": [],
+          "limitations": [
+            "insufficient_grounding"
+          ]
+        },
+        "cause": "invalid_response",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "reference_evidence",
+      "source_function": "backend.livecue.providers.groq_llm.GroqLLMProvider._normalize",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            },
+            {
+              "source_id": "reference",
+              "revision": 1,
+              "kind": "reference",
+              "locator": "synthetic:reference",
+              "text": "합성 검증 절차를 확인합니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "content": "{\"question\": \"처리 주기를 어떻게 검증했나요?\", \"transcripts\": [1], \"references\": [1]}"
+      },
+      "expected": {
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "difficulty": "medium",
+          "text": "처리 주기를 어떻게 검증했나요?",
+          "transcript_evidence": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "locator": "synthetic:speech",
+              "quote": "합성 설계의 처리 주기는 10초입니다."
+            }
+          ],
+          "reference_evidence": [
+            {
+              "source_id": "reference",
+              "revision": 1,
+              "locator": "synthetic:reference",
+              "quote": "합성 검증 절차를 확인합니다."
+            }
+          ],
+          "star": [],
+          "limitations": [],
+          "decision": "question"
+        },
+        "cause": null,
+        "code": null
+      }
+    }
+  ]
+}

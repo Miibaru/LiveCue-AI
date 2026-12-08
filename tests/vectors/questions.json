@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "area": "questions",
+  "source_sha256": "13c6fdf47bc474a34f6a72c31e77e6ca88c35e44f3da85ac9278b0a7135e7fc9",
+  "generator_sha256": "ac097443cbace1e717b31f5c829bc1a99ec9aaa0397b4fccecc1649381f37af8",
+  "cases": [
+    {
+      "name": "question_1",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "무엇을 검증하셨나요?",
+        "is_final": true
+      },
+      "expected": {
+        "status": "candidate",
+        "code": "user_confirmation_required",
+        "candidate": {
+          "segment_id": "synthetic",
+          "source_revision": 1,
+          "start": 0,
+          "end": 11,
+          "text": "무엇을 검증하셨나요?",
+          "reason": "terminal_question_mark",
+          "confirmation_required": true,
+          "rule_version": "korean-question-rules-v5"
+        }
+      }
+    },
+    {
+      "name": "question_2",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "점검 과정을 설명해 주세요.",
+        "is_final": true
+      },
+      "expected": {
+        "status": "candidate",
+        "code": "user_confirmation_required",
+        "candidate": {
+          "segment_id": "synthetic",
+          "source_revision": 1,
+          "start": 0,
+          "end": 15,
+          "text": "점검 과정을 설명해 주세요.",
+          "reason": "explicit_request",
+          "confirmation_required": true,
+          "rule_version": "korean-question-rules-v5"
+        }
+      }
+    },
+    {
+      "name": "question_3",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "합성 검증을 마쳤습니다.",
+        "is_final": true
+      },
+      "expected": {
+        "status": "not_detected",
+        "code": "no_rule_match",
+        "candidate": null
+      }
+    },
+    {
+      "name": "question_4",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "제가 검증했습니다.",
+        "is_final": true
+      },
+      "expected": {
+        "status": "not_detected",
+        "code": "no_rule_match",
+        "candidate": null
+      }
+    },
+    {
+      "name": "question_5",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "마이크 소리가 들리나요?",
+        "is_final": true
+      },
+      "expected": {
+        "status": "not_detected",
+        "code": "no_rule_match",
+        "candidate": null
+      }
+    },
+    {
+      "name": "question_6",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "혼자 왜 그랬는지 알고 싶어요",
+        "is_final": true
+      },
+      "expected": {
+        "status": "not_detected",
+        "code": "no_rule_match",
+        "candidate": null
+      }
+    },
+    {
+      "name": "question_7",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "혼자 어떻게 확인하셨어요?",
+        "is_final": true
+      },
+      "expected": {
+        "status": "candidate",
+        "code": "user_confirmation_required",
+        "candidate": {
+          "segment_id": "synthetic",
+          "source_revision": 1,
+          "start": 0,
+          "end": 14,
+          "text": "혼자 어떻게 확인하셨어요?",
+          "reason": "terminal_question_mark",
+          "confirmation_required": true,
+          "rule_version": "korean-question-rules-v5"
+        }
+      }
+    },
+    {
+      "name": "question_8",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "처리 속도는요?",
+        "is_final": true
+      },
+      "expected": {
+        "status": "candidate",
+        "code": "user_confirmation_required",
+        "candidate": {
+          "segment_id": "synthetic",
+          "source_revision": 1,
+          "start": 0,
+          "end": 8,
+          "text": "처리 속도는요?",
+          "reason": "terminal_question_mark",
+          "confirmation_required": true,
+          "rule_version": "korean-question-rules-v5"
+        }
+      }
+    },
+    {
+      "name": "question_9",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "결정은 위에서 내려온 거였고",
+        "is_final": true
+      },
+      "expected": {
+        "status": "not_detected",
+        "code": "no_rule_match",
+        "candidate": null
+      }
+    },
+    {
+      "name": "question_10",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "어떤 방법을 사용하셨는지 궁금합니다.",
+        "is_final": true
+      },
+      "expected": {
+        "status": "candidate",
+        "code": "user_confirmation_required",
+        "candidate": {
+          "segment_id": "synthetic",
+          "source_revision": 1,
+          "start": 0,
+          "end": 20,
+          "text": "어떤 방법을 사용하셨는지 궁금합니다.",
+          "reason": "indirect_question",
+          "confirmation_required": true,
+          "rule_version": "korean-question-rules-v5"
+        }
+      }
+    },
+    {
+      "name": "question_11",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "제가 무엇을 했냐고요? 제가 점검했습니다.",
+        "is_final": true
+      },
+      "expected": {
+        "status": "not_detected",
+        "code": "no_rule_match",
+        "candidate": null
+      }
+    },
+    {
+      "name": "question_12",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "화면이 잘 보이나요?",
+        "is_final": true
+      },
+      "expected": {
+        "status": "not_detected",
+        "code": "no_rule_match",
+        "candidate": null
+      }
+    },
+    {
+      "name": "interim",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "무엇을 검증하셨나요?",
+        "is_final": false
+      },
+      "expected": {
+        "status": "ignored",
+        "code": "final_transcript_required",
+        "candidate": null
+      }
+    },
+    {
+      "name": "invalid_revision",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": true,
+        "text": "무엇을 검증하셨나요?",
+        "is_final": true
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_transcript_candidate_input",
+        "candidate": null
+      }
+    },
+    {
+      "name": "unicode_codepoint_offsets",
+      "source_function": "backend.livecue.application.question_candidates.detect_final_question",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "segment_id": "synthetic",
+        "revision": 1,
+        "text": "🙂 어떤 방법을 사용하셨나요?",
+        "is_final": true
+      },
+      "expected": {
+        "status": "candidate",
+        "code": "user_confirmation_required",
+        "candidate": {
+          "segment_id": "synthetic",
+          "source_revision": 1,
+          "start": 0,
+          "end": 16,
+          "text": "🙂 어떤 방법을 사용하셨나요?",
+          "reason": "terminal_question_mark",
+          "confirmation_required": true,
+          "rule_version": "korean-question-rules-v5"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "purpose": "Synthetic short utterances for VAD loss checks; no user facts",
+  "voice": "Microsoft Heami Desktop",
+  "sample_rate_hz": 16000,
+  "clips": [
+    {"id": "short_yes", "reference": "네.", "rate": 0},
+    {"id": "short_no", "reference": "아니요.", "rate": 0},
+    {"id": "short_why", "reference": "왜요?", "rate": 0}
+  ]
+}

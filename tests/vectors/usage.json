@@ -1,0 +1,2549 @@
+{
+  "version": 1,
+  "area": "usage",
+  "source_sha256": "3fedec97df017d669976ec075740d32aee1ba8aeab690af53fe9b34ead16b3b0",
+  "generator_sha256": "328db488da369cc8d95c6a37e3d26f9728c573dcba72fc018087229ee8733c87",
+  "cases": [
+    {
+      "name": "minimum_10_seconds",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "reserve",
+            "seconds": 0.1
+          },
+          {
+            "op": "reserve",
+            "seconds": 12
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": 10.0
+        },
+        {
+          "value": 12
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 2,
+            "audio_seconds_day": 22.0,
+            "requests_minute": 2,
+            "audio_seconds_hour": 22.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "minute_boundary",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "clock",
+            "value": 1060
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ],
+        "limits": {
+          "rpm": 1
+        }
+      },
+      "expected": [
+        {
+          "value": 10.0
+        },
+        {
+          "error": "rpm",
+          "reset_at": 1060
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 2,
+            "audio_seconds_day": 20.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 20.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "hour_boundary",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "clock",
+            "value": 1061
+          },
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "clock",
+            "value": 4600
+          },
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "snapshot"
+          }
+        ],
+        "limits": {
+          "ash": 10
+        }
+      },
+      "expected": [
+        {
+          "value": 10.0
+        },
+        {
+          "value": null
+        },
+        {
+          "error": "ash",
+          "reset_at": 4600
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 2,
+            "audio_seconds_day": 20.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "day_boundary",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "clock",
+            "value": 86400
+          },
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "snapshot"
+          }
+        ],
+        "limits": {
+          "rpd": 1
+        }
+      },
+      "expected": [
+        {
+          "value": 10.0
+        },
+        {
+          "error": "rpd",
+          "reset_at": 86400
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 172800
+          }
+        }
+      ]
+    },
+    {
+      "name": "remote_headers_and_retry_after",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "X-RateLimit-Remaining-Requests": "1",
+              "X-RateLimit-Reset-Requests": "2s"
+            }
+          },
+          {
+            "op": "reserve",
+            "seconds": 3
+          },
+          {
+            "op": "reserve",
+            "seconds": 3
+          },
+          {
+            "op": "clock",
+            "value": 1002
+          },
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "Retry-After": "3"
+            }
+          },
+          {
+            "op": "reserve",
+            "seconds": 3
+          },
+          {
+            "op": "clock",
+            "value": 1005
+          },
+          {
+            "op": "reserve",
+            "seconds": 3
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1002.0
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 1005.0
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 2,
+            "audio_seconds_day": 20.0,
+            "requests_minute": 2,
+            "audio_seconds_hour": 20.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "429_without_reset_blocks_day",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {}
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 86400
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "file_and_live_duration",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "reserve",
+            "seconds": 360
+          },
+          {
+            "op": "reserve_file",
+            "seconds": 360
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "error": "invalid_audio_duration"
+        },
+        {
+          "value": 360
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 360.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 360,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "clock_regression",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "clock",
+            "value": 999
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": 10.0
+        },
+        {
+          "value": null
+        },
+        {
+          "error": "invalid_usage_clock"
+        }
+      ]
+    },
+    {
+      "name": "token_settlement",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage.reserve_tokens",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "tokens",
+        "steps": [
+          {
+            "op": "reserve_tokens",
+            "ticket": "a",
+            "input": 100,
+            "output": 50
+          },
+          {
+            "op": "snapshot"
+          },
+          {
+            "op": "settle_tokens",
+            "ticket": "a",
+            "actual": 120
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400,
+            "tokens_day": 150,
+            "tokens_minute": 150
+          }
+        },
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400,
+            "tokens_day": 120,
+            "tokens_minute": 120
+          }
+        }
+      ]
+    },
+    {
+      "name": "unknown_tokens_no_refund",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage.reserve_tokens",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "tokens",
+        "steps": [
+          {
+            "op": "reserve_tokens",
+            "ticket": "a",
+            "input": 100,
+            "output": 50
+          },
+          {
+            "op": "finish_tokens",
+            "ticket": "a"
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400,
+            "tokens_day": 150,
+            "tokens_minute": 150
+          }
+        }
+      ]
+    },
+    {
+      "name": "token_minute_limit",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage.reserve_tokens",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "tokens",
+        "steps": [
+          {
+            "op": "reserve_tokens",
+            "ticket": "a",
+            "input": 70,
+            "output": 20
+          },
+          {
+            "op": "reserve_tokens",
+            "ticket": "b",
+            "input": 10,
+            "output": 20
+          },
+          {
+            "op": "clock",
+            "value": 1060
+          },
+          {
+            "op": "reserve_tokens",
+            "ticket": "c",
+            "input": 10,
+            "output": 20
+          },
+          {
+            "op": "snapshot"
+          }
+        ],
+        "limits": {
+          "tpm": 100
+        }
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "error": "tpm",
+          "reset_at": 1060
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 2,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400,
+            "tokens_day": 120,
+            "tokens_minute": 30
+          }
+        }
+      ]
+    },
+    {
+      "name": "remote_audio_limit",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-audio-seconds": "9",
+              "x-ratelimit-reset-audio-seconds": "100ms"
+            }
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "clock",
+            "value": 1000.1
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "error": "remote_audio",
+          "reset_at": 1000.1
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "429_http_date",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "Retry-After": "Thu, 01 Jan 1970 00:16:43 GMT"
+            }
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "clock",
+            "value": 1003
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 1003.0
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "observe_preserves_lower_remaining",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "1",
+              "x-ratelimit-reset-requests": "10s"
+            }
+          },
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "10",
+              "x-ratelimit-reset-requests": "2s"
+            }
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1010.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "observe_preserves_later_reset",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "0",
+              "x-ratelimit-reset-requests": "10s"
+            }
+          },
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "0",
+              "x-ratelimit-reset-requests": "2s"
+            }
+          },
+          {
+            "op": "clock",
+            "value": 1003
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "clock",
+            "value": 1010
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1010.0
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "429_does_not_shorten_block",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": "10"
+            }
+          },
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": "2"
+            }
+          },
+          {
+            "op": "clock",
+            "value": 1003
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "clock",
+            "value": 1010
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 1010.0
+        },
+        {
+          "value": null
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "audio_ceiling_remaining_clamped_zero",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "reserve",
+            "seconds": 10
+          },
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": "1",
+              "x-ratelimit-reset-requests": "5s",
+              "x-ratelimit-limit-audio-seconds": "10",
+              "x-ratelimit-reset-audio-seconds": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": 10.0
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 1005.0
+            },
+            "audio": {
+              "remaining": 0.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1005.0
+        }
+      ]
+    },
+    {
+      "name": "token_ceiling_remaining_clamped_zero",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage.reserve_tokens",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "tokens",
+        "steps": [
+          {
+            "op": "reserve_tokens",
+            "ticket": "a",
+            "input": 100,
+            "output": 20
+          },
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-tokens": "10",
+              "x-ratelimit-reset-tokens": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve_tokens",
+            "ticket": "b",
+            "input": 1,
+            "output": 1
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "tokens": {
+              "remaining": 0.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "error": "remote_tokens",
+          "reset_at": 1005.0
+        }
+      ]
+    },
+    {
+      "name": "numeric_remaining_underscore",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "1_0",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_limit_underscore",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": "1_0",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_reset_underscore",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-reset-requests": "1_0",
+              "x-ratelimit-remaining-requests": "0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 86400
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 86400
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_retry_underscore",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": "1_0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 86400
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_remaining_outer_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": " 10 ",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 10.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_limit_outer_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": " 10 ",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 10.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_reset_outer_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-reset-requests": " 10 ",
+              "x-ratelimit-remaining-requests": "0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 1010.0
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1010.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_retry_outer_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": " 10 "
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 1010.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_remaining_plus",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "+10",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 10.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_limit_plus",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": "+10",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 10.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_reset_plus",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-reset-requests": "+10",
+              "x-ratelimit-remaining-requests": "0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 1010.0
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1010.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_retry_plus",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": "+10"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 1010.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_remaining_exponent",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "1e3",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 1000.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_limit_exponent",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": "1e3",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 1000.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_reset_exponent",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-reset-requests": "1e3",
+              "x-ratelimit-remaining-requests": "0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 2000.0
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 2000.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_retry_exponent",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": "1e3"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 2000.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_remaining_trailing_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "10.",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 10.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_limit_trailing_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": "10.",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 10.0,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_reset_trailing_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-reset-requests": "10.",
+              "x-ratelimit-remaining-requests": "0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 1010.0
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1010.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_retry_trailing_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": "10."
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 1010.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_remaining_leading_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": ".5",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.5,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1005.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_limit_leading_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": ".5",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.5,
+              "reset_at": 1005.0
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1005.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_reset_leading_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-reset-requests": ".5",
+              "x-ratelimit-remaining-requests": "0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 1000.5
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 1000.5
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_retry_leading_dot",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": ".5"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 1000.5
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_remaining_inner_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-remaining-requests": "1 0",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_limit_inner_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-limit-requests": "1 0",
+              "x-ratelimit-reset-requests": "5s"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "value": 10.0
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 1,
+            "audio_seconds_day": 10.0,
+            "requests_minute": 1,
+            "audio_seconds_hour": 10.0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_reset_inner_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 200,
+            "headers": {
+              "x-ratelimit-reset-requests": "1 0",
+              "x-ratelimit-remaining-requests": "0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {
+            "requests": {
+              "remaining": 0.0,
+              "reset_at": 86400
+            }
+          }
+        },
+        {
+          "error": "remote_requests",
+          "reset_at": 86400
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric_retry_inner_space",
+      "source_function": "backend.livecue.application.groq_usage.GroqUsage._admit",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "clock": 1000,
+        "kind": "audio",
+        "steps": [
+          {
+            "op": "observe",
+            "status": 429,
+            "headers": {
+              "retry-after": "1 0"
+            }
+          },
+          {
+            "op": "headers_snapshot"
+          },
+          {
+            "op": "reserve",
+            "seconds": 1
+          },
+          {
+            "op": "snapshot"
+          }
+        ]
+      },
+      "expected": [
+        {
+          "value": null
+        },
+        {
+          "value": {}
+        },
+        {
+          "error": "retry_after",
+          "reset_at": 86400
+        },
+        {
+          "value": {
+            "model": "synthetic",
+            "requests_day": 0,
+            "audio_seconds_day": 0.0,
+            "requests_minute": 0,
+            "audio_seconds_hour": 0,
+            "reset_at": 86400
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "purpose": "Synthetic local TTS smoke corpus; no user or interview facts",
+  "voice": "Microsoft Heami Desktop",
+  "sample_rate_hz": 16000,
+  "clips": [
+    {"id": "ko01", "reference": "안녕하세요. 오늘 발표를 시작하겠습니다.", "rate": 0},
+    {"id": "ko02", "reference": "이 프로그램은 음성을 문자로 바꾸는 기능을 제공합니다.", "rate": 0},
+    {"id": "ko03", "reference": "발표 내용과 참고 자료를 바탕으로 질문을 만듭니다.", "rate": 0},
+    {"id": "ko04", "reference": "개인 정보는 사용자의 허락 없이 외부로 보내지 않습니다.", "rate": 0},
+    {"id": "ko05", "reference": "가장 중요한 문제는 응답 속도와 인식 정확도입니다.", "rate": 0},
+    {"id": "ko06", "reference": "문제가 발생하면 녹음을 중지하고 상태를 확인해 주세요.", "rate": 0},
+    {"id": "ko07", "reference": "이 방법의 장점과 한계는 무엇인가요?", "rate": -1},
+    {"id": "ko08", "reference": "실제 경험을 바탕으로 답변의 방향을 정리합니다.", "rate": -1},
+    {"id": "ko09", "reference": "자료가 부족하면 추측하지 않고 확인이 필요하다고 표시합니다.", "rate": 1},
+    {"id": "ko10", "reference": "지금까지 설명한 내용을 요약하고 다음 단계를 준비하겠습니다.", "rate": 1}
+  ]
+}

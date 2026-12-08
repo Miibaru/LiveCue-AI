@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "area": "numbers",
+  "source_sha256": "dee3946ac8bbf1995e43772afe204b5444e05212d7b2c19f0492784a5a46bef8",
+  "generator_sha256": "ac097443cbace1e717b31f5c829bc1a99ec9aaa0397b4fccecc1649381f37af8",
+  "cases": [
+    {
+      "name": "number_1",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "10초 주기를 설명해 주세요.",
+        "sources": [
+          "처리 주기는 10초입니다."
+        ]
+      },
+      "expected": {
+        "grounded": true,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "10",
+            "s"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_2",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "20초 주기를 설명해 주세요.",
+        "sources": [
+          "처리 주기는 10초입니다."
+        ]
+      },
+      "expected": {
+        "grounded": false,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "20",
+            "s"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_3",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "1분 주기인가요?",
+        "sources": [
+          "60초 주기입니다."
+        ]
+      },
+      "expected": {
+        "grounded": false,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "1",
+            "min"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_4",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "10명인가요?",
+        "sources": [
+          "10건입니다."
+        ]
+      },
+      "expected": {
+        "grounded": false,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "10",
+            "person"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_5",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "50%인가요?",
+        "sources": [
+          "절반인 50퍼센트입니다."
+        ]
+      },
+      "expected": {
+        "grounded": true,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "50",
+            "percent"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_6",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "3분기인가요?",
+        "sources": [
+          "3분기입니다."
+        ]
+      },
+      "expected": {
+        "grounded": false,
+        "ambiguous": true,
+        "measurements": []
+      }
+    },
+    {
+      "name": "number_7",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "총백 건인가요?",
+        "sources": [
+          "100건입니다."
+        ]
+      },
+      "expected": {
+        "grounded": true,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "100",
+            "case"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_8",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "최대오 명인가요?",
+        "sources": [
+          "5명입니다."
+        ]
+      },
+      "expected": {
+        "grounded": true,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "5",
+            "person"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_9",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "사과 한 개는요?",
+        "sources": [
+          "사과 1개입니다."
+        ]
+      },
+      "expected": {
+        "grounded": false,
+        "ambiguous": true,
+        "measurements": [
+          [
+            "1",
+            "item"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_10",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "0.5초인가요?",
+        "sources": [
+          "500밀리초입니다."
+        ]
+      },
+      "expected": {
+        "grounded": false,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "0.5",
+            "s"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_11",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "10~20초인가요?",
+        "sources": [
+          "10초입니다."
+        ]
+      },
+      "expected": {
+        "grounded": false,
+        "ambiguous": false,
+        "measurements": [
+          [
+            "10",
+            null
+          ],
+          [
+            "20",
+            "s"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "number_12",
+      "source_function": "backend.livecue.domain.number_guard.grounded",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "question": "어떻게 검증했나요?",
+        "sources": [
+          "합성 절차를 검증했습니다."
+        ]
+      },
+      "expected": {
+        "grounded": true,
+        "ambiguous": false,
+        "measurements": []
+      }
+    }
+  ]
+}

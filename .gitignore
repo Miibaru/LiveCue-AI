@@ -1,0 +1,54 @@
+# Local Python and diagnostics
+.venv/
+.venv-app/
+.venv-cloud/
+openvino_env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets, personal content and local state
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.owner.lock
+data/
+uploads/
+recordings/
+logs/
+cache/
+tools/runtimes/
+
+# Model weights are stored outside the repository; retain metadata only
+models/*
+!models/manifests/
+models/manifests/*
+!models/manifests/*.json
+
+# Android local state and signing keys
+**/local.properties
+**/.gradle/
+**/build/
+*.jks
+*.keystore
+
+# Transient authorized automation leases/status (no product data)
+.work/
+
+# JVM heap dumps from out-of-memory builds
+*.hprof
+
+# Personal application documents
+Claude outputs/

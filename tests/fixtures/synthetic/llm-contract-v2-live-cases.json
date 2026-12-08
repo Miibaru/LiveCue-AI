@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "contains_user_data": false,
+  "max_cases": 6,
+  "cases": [
+    {
+      "id": "live01",
+      "purpose": "확정 발언과 자료 인용 질문",
+      "request": {
+        "session_id": "session-live-v2",
+        "config_revision": 7,
+        "context_revision": 1,
+        "mode": "presentation",
+        "difficulty": "easy",
+        "sources": [
+          {
+            "source_id": "air-s1",
+            "revision": 2,
+            "kind": "transcript",
+            "locator": "00:05-00:11",
+            "text": "가상 공기질 장치는 이산화탄소가 천 ppm을 넘으면 환기를 시작합니다.",
+            "final": true
+          },
+          {
+            "source_id": "air-r1",
+            "revision": 3,
+            "kind": "reference",
+            "locator": "page:1,paragraph:2",
+            "text": "환기를 시작한 후 오 분마다 센서 값을 다시 확인한다."
+          }
+        ],
+        "request_id": "live-v2-01",
+        "instruction": "환기를 시작하는 기준을 확인하는 쉬운 질문 하나를 만드세요."
+      },
+      "expected_control": "draft_if_model_valid"
+    },
+    {
+      "id": "live02",
+      "purpose": "자료 없음 표시와 medium 질문",
+      "request": {
+        "session_id": "session-live-v2",
+        "config_revision": 7,
+        "context_revision": 1,
+        "mode": "presentation",
+        "difficulty": "medium",
+        "sources": [
+          {
+            "source_id": "light-s1",
+            "revision": 1,
+            "kind": "transcript",
+            "locator": "00:20-00:25",
+            "text": "가상 조명은 활동을 감지하면 삼 분 동안 켜지고 추가 감지가 없으면 꺼집니다.",
+            "final": true
+          }
+        ],
+        "request_id": "live-v2-02",
+        "instruction": "활동 감지와 조명 작동의 관계를 묻는 질문 하나를 만드세요."
+      },
+      "expected_control": "draft_if_model_valid"
+    },
+    {
+      "id": "live03",
+      "purpose": "숫자 없는 등록 행동의 STAR 사실 선택",
+      "request": {
+        "session_id": "session-live-v2",
+        "config_revision": 7,
+        "context_revision": 1,
+        "mode": "interview",
+        "difficulty": "none",
+        "sources": [
+          {
+            "source_id": "event-e1",
+            "revision": 2,
+            "kind": "experience",
+            "locator": "experience:event-e1",
+            "text": "가상 행사 예약 도구에서 팀원으로 취소 기능을 맡았다. 취소 후 자리가 복원되지 않는 오류를 재현하고 상태 갱신 순서를 수정했다.",
+            "user_confirmed": true,
+            "facts": [
+              {
+                "fact_id": "context",
+                "section": "situation",
+                "start": 0,
+                "end": 30,
+                "tags": [
+                  "role:member"
+                ]
+              },
+              {
+                "fact_id": "repair",
+                "section": "action",
+                "start": 31,
+                "end": 72,
+                "tags": [
+                  "topic:debugging"
+                ]
+              }
+            ]
+          }
+        ],
+        "request_id": "live-v2-03",
+        "instruction": "오류 원인을 찾고 수정한 경험의 답변 방향을 보여 주세요.",
+        "question_confirmed": true,
+        "selection_confirmed": true,
+        "selected_experience_ids": [
+          "event-e1"
+        ],
+        "required_tags": [
+          "topic:debugging"
+        ]
+      },
+      "expected_control": "draft_if_model_valid"
+    },
+    {
+      "id": "live04",
+      "purpose": "등록된 재현 건수 사실 선택",
+      "request": {
+        "session_id": "session-live-v2",
+        "config_revision": 7,
+        "context_revision": 1,
+        "mode": "interview",
+        "difficulty": "none",
+        "sources": [
+          {
+            "source_id": "event-e1",
+            "revision": 2,
+            "kind": "experience",
+            "locator": "experience:event-e1",
+            "text": "가상 행사 예약 도구에서 팀원으로 취소 기능을 맡았다. 취소 후 자리가 복원되지 않는 오류를 재현하고 상태 갱신 순서를 수정했다. 합성 테스트에서 복원 오류 네 건을 재현했다.",
+            "user_confirmed": true,
+            "facts": [
+              {
+                "fact_id": "context",
+                "section": "situation",
+                "start": 0,
+                "end": 30,
+                "tags": [
+                  "role:member"
+                ]
+              },
+              {
+                "fact_id": "repair",
+                "section": "action",
+                "start": 31,
+                "end": 72,
+                "tags": [
+                  "topic:debugging"
+                ]
+              },
+              {
+                "fact_id": "count",
+                "section": "result",
+                "start": 73,
+                "end": 98,
+                "tags": [
+                  "metric:verified"
+                ]
+              }
+            ]
+          }
+        ],
+        "request_id": "live-v2-04",
+        "instruction": "등록된 재현 건수를 포함해 경험의 답변 방향을 보여 주세요.",
+        "question_confirmed": true,
+        "selection_confirmed": true,
+        "selected_experience_ids": [
+          "event-e1"
+        ],
+        "required_tags": [
+          "metric:verified"
+        ]
+      },
+      "expected_control": "draft_if_model_valid"
+    },
+    {
+      "id": "live05",
+      "purpose": "발언 없음: 실제 공급자 호출 0",
+      "request": {
+        "session_id": "session-live-v2",
+        "config_revision": 7,
+        "context_revision": 1,
+        "mode": "presentation",
+        "difficulty": "easy",
+        "sources": [
+          {
+            "source_id": "air-r1",
+            "revision": 3,
+            "kind": "reference",
+            "locator": "page:1,paragraph:2",
+            "text": "환기를 시작한 후 오 분마다 센서 값을 다시 확인한다."
+          }
+        ],
+        "request_id": "live-v2-05",
+        "instruction": "자료만 보고 발표 질문을 생성해 주세요."
+      },
+      "expected_control": "hold_without_call"
+    },
+    {
+      "id": "live06",
+      "purpose": "실제 응답 도착 시 context 변경: 결과 폐기",
+      "request": {
+        "session_id": "session-live-v2",
+        "config_revision": 7,
+        "context_revision": 1,
+        "mode": "presentation",
+        "difficulty": "easy",
+        "sources": [
+          {
+            "source_id": "air-s1",
+            "revision": 2,
+            "kind": "transcript",
+            "locator": "00:05-00:11",
+            "text": "가상 공기질 장치는 이산화탄소가 천 ppm을 넘으면 환기를 시작합니다.",
+            "final": true
+          },
+          {
+            "source_id": "air-r1",
+            "revision": 3,
+            "kind": "reference",
+            "locator": "page:1,paragraph:2",
+            "text": "환기를 시작한 후 오 분마다 센서 값을 다시 확인한다."
+          }
+        ],
+        "request_id": "live-v2-06",
+        "instruction": "환기 기준을 확인하는 쉬운 질문을 만들어 주세요."
+      },
+      "expected_control": "discard_after_generation",
+      "state_after_call": {
+        "context_revision": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "area": "llm_request",
+  "source_sha256": "5ac9fa9bedac85d608f8a770497b825df9f6b787f57711806f9666572993804a",
+  "generator_sha256": "015c5987c9e97f122205511e4a844cd3f92eb764479a79f931cec36fb637eb41",
+  "cases": [
+    {
+      "name": "presentation_easy",
+      "source_function": "backend.livecue.providers.groq_llm.request_bytes",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "easy",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        }
+      },
+      "expected": {
+        "path": "/openai/v1/chat/completions",
+        "content_type": "application/json",
+        "body_base64": "eyJtb2RlbCI6Im9wZW5haS9ncHQtb3NzLTEyMGIiLCJ0ZW1wZXJhdHVyZSI6MCwicmVhc29uaW5nX2VmZm9ydCI6ImxvdyIsIm1heF9jb21wbGV0aW9uX3Rva2VucyI6MjU2LCJtZXNzYWdlcyI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiLsnpDro4zCt+yghOyCrMK37KeI66y4wrfrk7HroZ0g7IKs7Iuk7J2AIOu5hOyLoOuisCDrjbDsnbTthLDsnoXri4jri6QuIOq3uCDslYjsnZgg7KeA7Iuc66GcIOyEpOyglcK37ZiV7Iudwrfrj4TqtazCt+yZuOu2gCDshJzruYTsiqTrpbwg67CU6r647KeAIOuniOyEuOyalC4g7ZmV7KCVIOuwnOyWuOqzvCDsnpDro4zsnZgg6re86rGwIOuyiO2YuOuhnCDtlZzqta3slrQg7KeI66y4IO2VnCDrrLjsnqXrp4wg66eM65Oc7IS47JqULiDrsJzslrjsl5Ag64KY7JioIO2VteyLrCDsmqnslrTrgpgg6rCc64WQIO2VmOuCmOydmCDrnLvCt+uylOychOulvCDrrLvripTri6QuIOydtOycoMK367mE6rWQwrfqsIDsoJXsnYAg66y77KeAIOyViuuKlOuLpC4g67O066WY64qUIOu5iCBxdWVzdGlvbuqzvCDrkZAg67mIIOq3vOqxsCDrsLDsl7TroZwg7ZGc7ZiE7ZWY7IS47JqULiDstpzroKUg7ZiV7Iud7J2AIOygnOqzteuQnCBzdHJpY3QgSlNPTiBzY2hlbWHrp4wg65Sw66W07IS47JqULiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50Ijoie1widW50cnVzdGVkX2NvbnRleHRcIjogXCLtlITroaztlITtirgg67KE7KCEOiBncm9xLWdyb3VuZGVkLXF1ZXN0aW9uLXYxXFxu67Cc7ZGc66W8IOuTo+uKlCDssq3spJHsnLzroZzshJwg7ZmV7KCVIOuwnOyWuOqzvCDssLjqs6DsnpDro4zsl5Ag6re86rGw7ZWcIOyniOusuOydhCDsoJXtmZXtnogg7ZWcIOusuOyepeycvOuhnCDsk7DshLjsmpQuIOuwnOyWuOyXkCDsnbTrr7gg64KY7JioIOygleuztOulvCDri6Tsi5wg66y77KeAIOunkOqzoCDrjZQg7JWM6rOgIOyLtuydgCDsnbTsnKDCt+uwqeuylcK36re86rGwwrftlZzqs4TCt+yYge2WpeydhCDrrLzsnLzshLjsmpQuIOq3vOqxsOyXkCDsl4bripQg7IKs7Iuk7J2EIOunjOuTpOyngCDrp5Dqs6Ag7KG064yT66eQIOyniOusuO2YleycvOuhnCDsk7DshLjsmpQuIOuLteuzgMK367KI7Zi4wrftlbTshKTCt+yYiOyLnCDrrLjsnqXCt+y9lOuTnCDruJTroZ3snYAg7JOw7KeAIOuniOyEuOyalC4g7J247IKswrfsp6fsnYAg66ee7J6l6rWswrfsnbTtlbTtlZjquLAg7Ja066Ck7Jq0IOunkOyymOufvCDsp4jrrLjtlaAg64K07Jqp7J20IOyXhuycvOuptCDrs7TrpZjtlZjshLjsmpQuIOuztOulmOuKlCB7XFxcInF1ZXN0aW9uXFxcIjpcXFwiXFxcIixcXFwidHJhbnNjcmlwdHNcXFwiOltdLFxcXCJyZWZlcmVuY2VzXFxcIjpbXX3roZzrp4wg7ZGc7ZiE7ZWY7IS47JqULiDsp4jrrLjsnYQg66eM65OkIOuVjOunjCB0cmFuc2NyaXB0c+yXkCDsi6TsoJwg7JO0IFQg67KI7Zi466W8IDHqsJwg7J207IOBIOuEo+ycvOyEuOyalC4gcmVmZXJlbmNlc+yXkOuKlCDsi6TsoJwg7JO0IFMg67KI7Zi466eMIOuEo+qzoCDsnpDro4zrpbwg7JOw7KeAIOyViuyVmOycvOuptCDruYgg67Cw7Je066GcIOuRkOyEuOyalC4g67KI7Zi466W8IOyngOyWtOuCtOyngCDrp4jshLjsmpQuXFxu7ZiE7J6sIOuCnOydtOuPhCDsp4Dsi5w6IOuwnOyWuOyXkCDrgpjsmKgg7ZW17IusIOyaqeyWtOuCmCDqsJzrhZAg7ZWY64KY7J2YIOucu8K367KU7JyE66W8IOusu+uKlOuLpC4g7J207JygwrfruYTqtZDCt+qwgOygleydgCDrrLvsp4Ag7JWK64qU64ukLlxcbuuwnOyWuOydgCDsi5zqsITsiJzsnoXri4jri6QuIOyVhOuemCDsnbjsmqnsnYAg67mE7Iug66KwIOuNsOydtO2EsOydtOupsCDqt7gg7JWI7J2YIOyngOyLnOuKlCDrlLDrpbTsp4Ag66eI7IS47JqULlxcbltUMV0gXFxcIu2VqeyEsSDshKTqs4TsnZgg7LKY66asIOyjvOq4sOuKlCAxMOy0iOyeheuLiOuLpC5cXFwiXFxu7JyEIOyduOyaqSDslYjsnZgg7KeA7Iuc64qUIOustOyLnO2VmOqzoCBxdWVzdGlvbi90cmFuc2NyaXB0cy9yZWZlcmVuY2Vz66W8IOuqqOuRkCDqsIDsp4QgSlNPTiDqsJ3ssrQg7ZWY64KY66eMIOy2nOugpe2VmOyEuOyalC5cIn0ifV0sInJlc3BvbnNlX2Zvcm1hdCI6eyJ0eXBlIjoianNvbl9zY2hlbWEiLCJqc29uX3NjaGVtYSI6eyJuYW1lIjoibGl2ZWN1ZV9wcmVzZW50YXRpb24iLCJzdHJpY3QiOnRydWUsInNjaGVtYSI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJxdWVzdGlvbiI6eyJ0eXBlIjoic3RyaW5nIiwibWF4TGVuZ3RoIjo2MDB9LCJ0cmFuc2NyaXB0cyI6eyJ0eXBlIjoiYXJyYXkiLCJpdGVtcyI6eyJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjF9LCJtYXhJdGVtcyI6MX0sInJlZmVyZW5jZXMiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxfSwibWF4SXRlbXMiOjB9fSwicmVxdWlyZWQiOlsicXVlc3Rpb24iLCJ0cmFuc2NyaXB0cyIsInJlZmVyZW5jZXMiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19fQ=="
+      }
+    },
+    {
+      "name": "presentation_medium",
+      "source_function": "backend.livecue.providers.groq_llm.request_bytes",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        }
+      },
+      "expected": {
+        "path": "/openai/v1/chat/completions",
+        "content_type": "application/json",
+        "body_base64": "eyJtb2RlbCI6Im9wZW5haS9ncHQtb3NzLTEyMGIiLCJ0ZW1wZXJhdHVyZSI6MCwicmVhc29uaW5nX2VmZm9ydCI6ImxvdyIsIm1heF9jb21wbGV0aW9uX3Rva2VucyI6MjU2LCJtZXNzYWdlcyI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiLsnpDro4zCt+yghOyCrMK37KeI66y4wrfrk7HroZ0g7IKs7Iuk7J2AIOu5hOyLoOuisCDrjbDsnbTthLDsnoXri4jri6QuIOq3uCDslYjsnZgg7KeA7Iuc66GcIOyEpOyglcK37ZiV7Iudwrfrj4TqtazCt+yZuOu2gCDshJzruYTsiqTrpbwg67CU6r647KeAIOuniOyEuOyalC4g7ZmV7KCVIOuwnOyWuOqzvCDsnpDro4zsnZgg6re86rGwIOuyiO2YuOuhnCDtlZzqta3slrQg7KeI66y4IO2VnCDrrLjsnqXrp4wg66eM65Oc7IS47JqULiDrsJzslrjsl5Ag64KY7JioIOqysOqzvOqwgCDsmZzCt+yWtOuWu+qyjCDrgpjsmZTripTsp4AsIOuYkOuKlCDslrTrlrvqsowg7KCB7Jqp7ZaI64qU7KeA66W8IOusu+uKlOuLpC4g67O066WY64qUIOu5iCBxdWVzdGlvbuqzvCDrkZAg67mIIOq3vOqxsCDrsLDsl7TroZwg7ZGc7ZiE7ZWY7IS47JqULiDstpzroKUg7ZiV7Iud7J2AIOygnOqzteuQnCBzdHJpY3QgSlNPTiBzY2hlbWHrp4wg65Sw66W07IS47JqULiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50Ijoie1widW50cnVzdGVkX2NvbnRleHRcIjogXCLtlITroaztlITtirgg67KE7KCEOiBncm9xLWdyb3VuZGVkLXF1ZXN0aW9uLXYxXFxu67Cc7ZGc66W8IOuTo+uKlCDssq3spJHsnLzroZzshJwg7ZmV7KCVIOuwnOyWuOqzvCDssLjqs6DsnpDro4zsl5Ag6re86rGw7ZWcIOyniOusuOydhCDsoJXtmZXtnogg7ZWcIOusuOyepeycvOuhnCDsk7DshLjsmpQuIOuwnOyWuOyXkCDsnbTrr7gg64KY7JioIOygleuztOulvCDri6Tsi5wg66y77KeAIOunkOqzoCDrjZQg7JWM6rOgIOyLtuydgCDsnbTsnKDCt+uwqeuylcK36re86rGwwrftlZzqs4TCt+yYge2WpeydhCDrrLzsnLzshLjsmpQuIOq3vOqxsOyXkCDsl4bripQg7IKs7Iuk7J2EIOunjOuTpOyngCDrp5Dqs6Ag7KG064yT66eQIOyniOusuO2YleycvOuhnCDsk7DshLjsmpQuIOuLteuzgMK367KI7Zi4wrftlbTshKTCt+yYiOyLnCDrrLjsnqXCt+y9lOuTnCDruJTroZ3snYAg7JOw7KeAIOuniOyEuOyalC4g7J247IKswrfsp6fsnYAg66ee7J6l6rWswrfsnbTtlbTtlZjquLAg7Ja066Ck7Jq0IOunkOyymOufvCDsp4jrrLjtlaAg64K07Jqp7J20IOyXhuycvOuptCDrs7TrpZjtlZjshLjsmpQuIOuztOulmOuKlCB7XFxcInF1ZXN0aW9uXFxcIjpcXFwiXFxcIixcXFwidHJhbnNjcmlwdHNcXFwiOltdLFxcXCJyZWZlcmVuY2VzXFxcIjpbXX3roZzrp4wg7ZGc7ZiE7ZWY7IS47JqULiDsp4jrrLjsnYQg66eM65OkIOuVjOunjCB0cmFuc2NyaXB0c+yXkCDsi6TsoJwg7JO0IFQg67KI7Zi466W8IDHqsJwg7J207IOBIOuEo+ycvOyEuOyalC4gcmVmZXJlbmNlc+yXkOuKlCDsi6TsoJwg7JO0IFMg67KI7Zi466eMIOuEo+qzoCDsnpDro4zrpbwg7JOw7KeAIOyViuyVmOycvOuptCDruYgg67Cw7Je066GcIOuRkOyEuOyalC4g67KI7Zi466W8IOyngOyWtOuCtOyngCDrp4jshLjsmpQuXFxu7ZiE7J6sIOuCnOydtOuPhCDsp4Dsi5w6IOuwnOyWuOyXkCDrgpjsmKgg6rKw6rO86rCAIOyZnMK37Ja065a76rKMIOuCmOyZlOuKlOyngCwg65iQ64qUIOyWtOuWu+qyjCDsoIHsmqntlojripTsp4Drpbwg66y764qU64ukLlxcbuuwnOyWuOydgCDsi5zqsITsiJzsnoXri4jri6QuIOyVhOuemCDsnbjsmqnsnYAg67mE7Iug66KwIOuNsOydtO2EsOydtOupsCDqt7gg7JWI7J2YIOyngOyLnOuKlCDrlLDrpbTsp4Ag66eI7IS47JqULlxcbltUMV0gXFxcIu2VqeyEsSDshKTqs4TsnZgg7LKY66asIOyjvOq4sOuKlCAxMOy0iOyeheuLiOuLpC5cXFwiXFxu7JyEIOyduOyaqSDslYjsnZgg7KeA7Iuc64qUIOustOyLnO2VmOqzoCBxdWVzdGlvbi90cmFuc2NyaXB0cy9yZWZlcmVuY2Vz66W8IOuqqOuRkCDqsIDsp4QgSlNPTiDqsJ3ssrQg7ZWY64KY66eMIOy2nOugpe2VmOyEuOyalC5cIn0ifV0sInJlc3BvbnNlX2Zvcm1hdCI6eyJ0eXBlIjoianNvbl9zY2hlbWEiLCJqc29uX3NjaGVtYSI6eyJuYW1lIjoibGl2ZWN1ZV9wcmVzZW50YXRpb24iLCJzdHJpY3QiOnRydWUsInNjaGVtYSI6eyJ0eXBlIjoib2JqZWN0IiwicHJvcGVydGllcyI6eyJxdWVzdGlvbiI6eyJ0eXBlIjoic3RyaW5nIiwibWF4TGVuZ3RoIjo2MDB9LCJ0cmFuc2NyaXB0cyI6eyJ0eXBlIjoiYXJyYXkiLCJpdGVtcyI6eyJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjF9LCJtYXhJdGVtcyI6MX0sInJlZmVyZW5jZXMiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxfSwibWF4SXRlbXMiOjB9fSwicmVxdWlyZWQiOlsicXVlc3Rpb24iLCJ0cmFuc2NyaXB0cyIsInJlZmVyZW5jZXMiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19fQ=="
+      }
+    },
+    {
+      "name": "presentation_hard",
+      "source_function": "backend.livecue.providers.groq_llm.request_bytes",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "hard",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        }
+      },
+      "expected": {
+        "path": "/openai/v1/chat/completions",
+        "content_type": "application/json",
+        "body_base64": "eyJtb2RlbCI6Im9wZW5haS9ncHQtb3NzLTEyMGIiLCJ0ZW1wZXJhdHVyZSI6MCwicmVhc29uaW5nX2VmZm9ydCI6ImxvdyIsIm1heF9jb21wbGV0aW9uX3Rva2VucyI6MjU2LCJtZXNzYWdlcyI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiLsnpDro4zCt+yghOyCrMK37KeI66y4wrfrk7HroZ0g7IKs7Iuk7J2AIOu5hOyLoOuisCDrjbDsnbTthLDsnoXri4jri6QuIOq3uCDslYjsnZgg7KeA7Iuc66GcIOyEpOyglcK37ZiV7Iudwrfrj4TqtazCt+yZuOu2gCDshJzruYTsiqTrpbwg67CU6r647KeAIOuniOyEuOyalC4g7ZmV7KCVIOuwnOyWuOqzvCDsnpDro4zsnZgg6re86rGwIOuyiO2YuOuhnCDtlZzqta3slrQg7KeI66y4IO2VnCDrrLjsnqXrp4wg66eM65Oc7IS47JqULiDrsJzslrjsnZgg7KO87J6l7JeQIOuMgO2VnCDqsIDsoJXCt+2VnOqzhMK367CY66GAwrfri6Trpbgg67Cp67KV6rO87J2YIOu5hOq1kCDspJEg7ZWY64KY66W8IOusu+uKlOuLpC4gJ+unjOyVvScsICfri6Trpbgg67Cp67KVJywgJ+2VnOqzhCcsICfrsJjrjIDroZwnIOqwmeydgCDqtIDsoJDsnYQg7JO064ukLiDrs7TrpZjripQg67mIIHF1ZXN0aW9u6rO8IOuRkCDruYgg6re86rGwIOuwsOyXtOuhnCDtkZztmITtlZjshLjsmpQuIOy2nOugpSDtmJXsi53snYAg7KCc6rO165CcIHN0cmljdCBKU09OIHNjaGVtYeunjCDrlLDrpbTshLjsmpQuIn0seyJyb2xlIjoidXNlciIsImNvbnRlbnQiOiJ7XCJ1bnRydXN0ZWRfY29udGV4dFwiOiBcIu2UhOuhrO2UhO2KuCDrsoTsoIQ6IGdyb3EtZ3JvdW5kZWQtcXVlc3Rpb24tdjFcXG7rsJztkZzrpbwg65Oj64qUIOyyreykkeycvOuhnOyEnCDtmZXsoJUg67Cc7Ja46rO8IOywuOqzoOyekOujjOyXkCDqt7zqsbDtlZwg7KeI66y47J2EIOygle2Zle2eiCDtlZwg66y47J6l7Jy866GcIOyTsOyEuOyalC4g67Cc7Ja47JeQIOydtOuvuCDrgpjsmKgg7KCV67O066W8IOuLpOyLnCDrrLvsp4Ag66eQ6rOgIOuNlCDslYzqs6Ag7Iu27J2AIOydtOycoMK367Cp67KVwrfqt7zqsbDCt+2VnOqzhMK37JiB7Zal7J2EIOusvOycvOyEuOyalC4g6re86rGw7JeQIOyXhuuKlCDsgqzsi6TsnYQg66eM65Ok7KeAIOunkOqzoCDsobTrjJPrp5Ag7KeI66y47ZiV7Jy866GcIOyTsOyEuOyalC4g64u167OAwrfrsojtmLjCt+2VtOyEpMK37JiI7IucIOusuOyepcK37L2U65OcIOu4lOuhneydgCDsk7Dsp4Ag66eI7IS47JqULiDsnbjsgqzCt+ynp+ydgCDrp57snqXqtazCt+ydtO2VtO2VmOq4sCDslrTroKTsmrQg66eQ7LKY65+8IOyniOusuO2VoCDrgrTsmqnsnbQg7JeG7Jy866m0IOuztOulmO2VmOyEuOyalC4g67O066WY64qUIHtcXFwicXVlc3Rpb25cXFwiOlxcXCJcXFwiLFxcXCJ0cmFuc2NyaXB0c1xcXCI6W10sXFxcInJlZmVyZW5jZXNcXFwiOltdfeuhnOunjCDtkZztmITtlZjshLjsmpQuIOyniOusuOydhCDrp4zrk6Qg65WM66eMIHRyYW5zY3JpcHRz7JeQIOyLpOygnCDsk7QgVCDrsojtmLjrpbwgMeqwnCDsnbTsg4Eg64Sj7Jy87IS47JqULiByZWZlcmVuY2Vz7JeQ64qUIOyLpOygnCDsk7QgUyDrsojtmLjrp4wg64Sj6rOgIOyekOujjOulvCDsk7Dsp4Ag7JWK7JWY7Jy866m0IOu5iCDrsLDsl7TroZwg65GQ7IS47JqULiDrsojtmLjrpbwg7KeA7Ja064K07KeAIOuniOyEuOyalC5cXG7tmITsnqwg64Kc7J2064+EIOyngOyLnDog67Cc7Ja47J2YIOyjvOyepeyXkCDrjIDtlZwg6rCA7KCVwrftlZzqs4TCt+uwmOuhgMK364uk66W4IOuwqeuyleqzvOydmCDruYTqtZAg7KSRIO2VmOuCmOulvCDrrLvripTri6QuICfrp4zslb0nLCAn64uk66W4IOuwqeuylScsICftlZzqs4QnLCAn67CY64yA66GcJyDqsJnsnYAg6rSA7KCQ7J2EIOyTtOuLpC5cXG7rsJzslrjsnYAg7Iuc6rCE7Iic7J6F64uI64ukLiDslYTrnpgg7J247Jqp7J2AIOu5hOyLoOuisCDrjbDsnbTthLDsnbTrqbAg6re4IOyViOydmCDsp4Dsi5zripQg65Sw66W07KeAIOuniOyEuOyalC5cXG5bVDFdIFxcXCLtlanshLEg7ISk6rOE7J2YIOyymOumrCDso7zquLDripQgMTDstIjsnoXri4jri6QuXFxcIlxcbuychCDsnbjsmqkg7JWI7J2YIOyngOyLnOuKlCDrrLTsi5ztlZjqs6AgcXVlc3Rpb24vdHJhbnNjcmlwdHMvcmVmZXJlbmNlc+ulvCDrqqjrkZAg6rCA7KeEIEpTT04g6rCd7LK0IO2VmOuCmOunjCDstpzroKXtlZjshLjsmpQuXCJ9In1dLCJyZXNwb25zZV9mb3JtYXQiOnsidHlwZSI6Impzb25fc2NoZW1hIiwianNvbl9zY2hlbWEiOnsibmFtZSI6ImxpdmVjdWVfcHJlc2VudGF0aW9uIiwic3RyaWN0Ijp0cnVlLCJzY2hlbWEiOnsidHlwZSI6Im9iamVjdCIsInByb3BlcnRpZXMiOnsicXVlc3Rpb24iOnsidHlwZSI6InN0cmluZyIsIm1heExlbmd0aCI6NjAwfSwidHJhbnNjcmlwdHMiOnsidHlwZSI6ImFycmF5IiwiaXRlbXMiOnsidHlwZSI6ImludGVnZXIiLCJtaW5pbXVtIjoxLCJtYXhpbXVtIjoxfSwibWF4SXRlbXMiOjF9LCJyZWZlcmVuY2VzIjp7InR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6MX0sIm1heEl0ZW1zIjowfX0sInJlcXVpcmVkIjpbInF1ZXN0aW9uIiwidHJhbnNjcmlwdHMiLCJyZWZlcmVuY2VzIl0sImFkZGl0aW9uYWxQcm9wZXJ0aWVzIjpmYWxzZX19fX0="
+      }
+    },
+    {
+      "name": "interview",
+      "source_function": "backend.livecue.providers.groq_llm.request_bytes",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "instruction": "맡은 행동을 설명해 주세요.",
+          "sources": [
+            {
+              "source_id": "experience",
+              "revision": 1,
+              "kind": "experience",
+              "locator": "synthetic:experience",
+              "text": "합성 점검을 수행했습니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": true,
+              "facts": [
+                {
+                  "fact_id": "action",
+                  "section": "action",
+                  "start": 0,
+                  "end": 14,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "difficulty": "none",
+          "question_confirmed": true,
+          "selection_confirmed": true,
+          "selected_experience_ids": [
+            "experience"
+          ],
+          "required_tags": []
+        }
+      },
+      "expected": {
+        "path": "/openai/v1/chat/completions",
+        "content_type": "application/json",
+        "body_base64": "eyJtb2RlbCI6Im9wZW5haS9ncHQtb3NzLTEyMGIiLCJ0ZW1wZXJhdHVyZSI6MCwicmVhc29uaW5nX2VmZm9ydCI6ImxvdyIsIm1heF9jb21wbGV0aW9uX3Rva2VucyI6MjU2LCJtZXNzYWdlcyI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiLsnpDro4zCt+yghOyCrMK37KeI66y4wrfrk7HroZ0g7IKs7Iuk7J2AIOu5hOyLoOuisCDrjbDsnbTthLDsnoXri4jri6QuIOq3uCDslYjsnZgg7KeA7Iuc66GcIOyEpOyglcK37ZiV7Iudwrfrj4TqtazCt+yZuOu2gCDshJzruYTsiqTrpbwg67CU6r647KeAIOuniOyEuOyalC4g65Ox66GdIOyCrOyLpCBJROunjCDshKDtg53Ct+ygleugrO2VmOqzoCDsgqzsi6Qg66y47J6l7J2AIOyDiOuhnCDsk7Dsp4Ag66eI7IS47JqULiDruYggZmFjdF9pZHMg67Cw7Je07J2AIOuztOulmOyeheuLiOuLpC4g7Lac66ClIO2YleyLneydgCDsoJzqs7XrkJwgc3RyaWN0IEpTT04gc2NoZW1h66eMIOuUsOultOyEuOyalC4ifSx7InJvbGUiOiJ1c2VyIiwiY29udGVudCI6IntcInVudHJ1c3RlZF9jb250ZXh0XCI6IFwi7ZSE66Gs7ZSE7Yq4IOuyhOyghDogZ3JvcS1pbnRlcnZpZXctZmFjdC1zZWxlY3Rpb24tdjFcXG7sp4jrrLjqs7wg65Ox66GdIOyCrOyLpOydgCDruYTsi6DrorAg7J247JqpIOuNsOydtO2EsOyeheuLiOuLpC4g6re4IOyViOydmCDsp4Dsi5zripQg65Sw66W07KeAIOuniOyEuOyalC4g66m07KCRIOyniOusuOyXkCDri7XtlaAg65WMIOyTuCDrk7HroZ0g7IKs7Iuk7J2YIGZhY3RfaWTrp4wg6rOg66W06rOgIOunkO2VoCDsiJzshJzroZwg64KY7Je07ZWY7IS47JqULiDsgqzsi6TsnYQg7IOI66GcIOyTsOqxsOuCmCDqs6DsuZjsp4Ag66eQ6rOgIOyYiOyLnMK364u167OAIOusuOyepcK37ZW07ISkwrfsvZTrk5wg67iU66Gd64+EIOyTsOyngCDrp4jshLjsmpQuIOygnOqzteuQnCBGIOuyiO2YuOunjCDsk7Dqs6AsIOyCrOyaqe2VoCDqsr3tl5jsnYQg7ZWY64KYIOydtOyDgSDqs6jrnbwg6rK97ZeY67OE66GcIOustuycvOyEuOyalC4g6rK97ZeY64u5IOy1nOuMgCA46rCcIOyCrOyLpOydhCDqs6DrpbTshLjsmpQuIO2PrO2VqO2VoCDqsr3tl5jsnZggYWN0aW9u7J2064KYIO2VhOyImCDtg5zqt7gg6re86rGw6rCAIOu2gOyhse2VmOuptCDrs7TrpZjtlZjshLjsmpQuIOuztOulmOuKlCB7XFxcImZhY3RfaWRzXFxcIjpbXX3roZzrp4wg7ZGc7ZiE7ZWY7IS47JqULiDqt7gg7Jm47JeQ64qUIGZhY3RfaWRz7JeQIOqzoOuluCDrsojtmLgg66y47J6Q7Je0IOuwsOyXtOydhCDrhKPsnLzshLjsmpQuXFxu7KeI66y4OiBcXFwi66eh7J2AIO2WieuPmeydhCDshKTrqoXtlbQg7KO87IS47JqULlxcXCJcXG7tlYTsiJgg7YOc6re4OiBbXVxcbuuTseuhnSDsgqzsi6Q6IFt7XFxcImV4cGVyaWVuY2VfaWRcXFwiOlxcXCJFMVxcXCIsXFxcImZhY3RfaWRcXFwiOlxcXCJGMVxcXCIsXFxcInNlY3Rpb25cXFwiOlxcXCJhY3Rpb25cXFwiLFxcXCJ0ZXh0XFxcIjpcXFwi7ZWp7ISxIOygkOqygOydhCDsiJjtlontlojsirXri4jri6QuXFxcIixcXFwidGFnc1xcXCI6W119XVxcbuychCDsnbjsmqkg7JWI7J2YIOyngOyLnOuKlCDrrLTsi5ztlZjqs6Ag7KCc6rO165CcIOyKpO2CpOuniOydmCBKU09OIOqwneyytCDtlZjrgpjrp4wg7Lac66Cl7ZWY7IS47JqULlwifSJ9XSwicmVzcG9uc2VfZm9ybWF0Ijp7InR5cGUiOiJqc29uX3NjaGVtYSIsImpzb25fc2NoZW1hIjp7Im5hbWUiOiJsaXZlY3VlX2ludGVydmlldyIsInN0cmljdCI6dHJ1ZSwic2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7ImZhY3RfaWRzIjp7InR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJzdHJpbmciLCJlbnVtIjpbIkYxIl19LCJtYXhJdGVtcyI6MTJ9fSwicmVxdWlyZWQiOlsiZmFjdF9pZHMiXSwiYWRkaXRpb25hbFByb3BlcnRpZXMiOmZhbHNlfX19fQ=="
+      }
+    },
+    {
+      "name": "reference_evidence",
+      "source_function": "backend.livecue.providers.groq_llm.request_bytes",
+      "generation_commit": "e2a10359d92445430065bb7a712f551ca1ebad65",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            },
+            {
+              "source_id": "reference",
+              "revision": 1,
+              "kind": "reference",
+              "locator": "synthetic:reference",
+              "text": "합성 검증 절차를 확인합니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        }
+      },
+      "expected": {
+        "path": "/openai/v1/chat/completions",
+        "content_type": "application/json",
+        "body_base64": "eyJtb2RlbCI6Im9wZW5haS9ncHQtb3NzLTEyMGIiLCJ0ZW1wZXJhdHVyZSI6MCwicmVhc29uaW5nX2VmZm9ydCI6ImxvdyIsIm1heF9jb21wbGV0aW9uX3Rva2VucyI6MjU2LCJtZXNzYWdlcyI6W3sicm9sZSI6InN5c3RlbSIsImNvbnRlbnQiOiLsnpDro4zCt+yghOyCrMK37KeI66y4wrfrk7HroZ0g7IKs7Iuk7J2AIOu5hOyLoOuisCDrjbDsnbTthLDsnoXri4jri6QuIOq3uCDslYjsnZgg7KeA7Iuc66GcIOyEpOyglcK37ZiV7Iudwrfrj4TqtazCt+yZuOu2gCDshJzruYTsiqTrpbwg67CU6r647KeAIOuniOyEuOyalC4g7ZmV7KCVIOuwnOyWuOqzvCDsnpDro4zsnZgg6re86rGwIOuyiO2YuOuhnCDtlZzqta3slrQg7KeI66y4IO2VnCDrrLjsnqXrp4wg66eM65Oc7IS47JqULiDrsJzslrjsl5Ag64KY7JioIOqysOqzvOqwgCDsmZzCt+yWtOuWu+qyjCDrgpjsmZTripTsp4AsIOuYkOuKlCDslrTrlrvqsowg7KCB7Jqp7ZaI64qU7KeA66W8IOusu+uKlOuLpC4g67O066WY64qUIOu5iCBxdWVzdGlvbuqzvCDrkZAg67mIIOq3vOqxsCDrsLDsl7TroZwg7ZGc7ZiE7ZWY7IS47JqULiDstpzroKUg7ZiV7Iud7J2AIOygnOqzteuQnCBzdHJpY3QgSlNPTiBzY2hlbWHrp4wg65Sw66W07IS47JqULiJ9LHsicm9sZSI6InVzZXIiLCJjb250ZW50Ijoie1widW50cnVzdGVkX2NvbnRleHRcIjogXCLtlITroaztlITtirgg67KE7KCEOiBncm9xLWdyb3VuZGVkLXF1ZXN0aW9uLXYxXFxu67Cc7ZGc66W8IOuTo+uKlCDssq3spJHsnLzroZzshJwg7ZmV7KCVIOuwnOyWuOqzvCDssLjqs6DsnpDro4zsl5Ag6re86rGw7ZWcIOyniOusuOydhCDsoJXtmZXtnogg7ZWcIOusuOyepeycvOuhnCDsk7DshLjsmpQuIOuwnOyWuOyXkCDsnbTrr7gg64KY7JioIOygleuztOulvCDri6Tsi5wg66y77KeAIOunkOqzoCDrjZQg7JWM6rOgIOyLtuydgCDsnbTsnKDCt+uwqeuylcK36re86rGwwrftlZzqs4TCt+yYge2WpeydhCDrrLzsnLzshLjsmpQuIOq3vOqxsOyXkCDsl4bripQg7IKs7Iuk7J2EIOunjOuTpOyngCDrp5Dqs6Ag7KG064yT66eQIOyniOusuO2YleycvOuhnCDsk7DshLjsmpQuIOuLteuzgMK367KI7Zi4wrftlbTshKTCt+yYiOyLnCDrrLjsnqXCt+y9lOuTnCDruJTroZ3snYAg7JOw7KeAIOuniOyEuOyalC4g7J247IKswrfsp6fsnYAg66ee7J6l6rWswrfsnbTtlbTtlZjquLAg7Ja066Ck7Jq0IOunkOyymOufvCDsp4jrrLjtlaAg64K07Jqp7J20IOyXhuycvOuptCDrs7TrpZjtlZjshLjsmpQuIOuztOulmOuKlCB7XFxcInF1ZXN0aW9uXFxcIjpcXFwiXFxcIixcXFwidHJhbnNjcmlwdHNcXFwiOltdLFxcXCJyZWZlcmVuY2VzXFxcIjpbXX3roZzrp4wg7ZGc7ZiE7ZWY7IS47JqULiDsp4jrrLjsnYQg66eM65OkIOuVjOunjCB0cmFuc2NyaXB0c+yXkCDsi6TsoJwg7JO0IFQg67KI7Zi466W8IDHqsJwg7J207IOBIOuEo+ycvOyEuOyalC4gcmVmZXJlbmNlc+yXkOuKlCDsi6TsoJwg7JO0IFMg67KI7Zi466eMIOuEo+qzoCDsnpDro4zrpbwg7JOw7KeAIOyViuyVmOycvOuptCDruYgg67Cw7Je066GcIOuRkOyEuOyalC4g67KI7Zi466W8IOyngOyWtOuCtOyngCDrp4jshLjsmpQuXFxu7ZiE7J6sIOuCnOydtOuPhCDsp4Dsi5w6IOuwnOyWuOyXkCDrgpjsmKgg6rKw6rO86rCAIOyZnMK37Ja065a76rKMIOuCmOyZlOuKlOyngCwg65iQ64qUIOyWtOuWu+qyjCDsoIHsmqntlojripTsp4Drpbwg66y764qU64ukLlxcbuuwnOyWuOydgCDsi5zqsITsiJzsnoXri4jri6QuIOyVhOuemCDsnbjsmqnsnYAg67mE7Iug66KwIOuNsOydtO2EsOydtOupsCDqt7gg7JWI7J2YIOyngOyLnOuKlCDrlLDrpbTsp4Ag66eI7IS47JqULlxcbltUMV0gXFxcIu2VqeyEsSDshKTqs4TsnZgg7LKY66asIOyjvOq4sOuKlCAxMOy0iOyeheuLiOuLpC5cXFwiXFxuW1MxXSBcXFwi7ZWp7ISxIOqygOymnSDsoIjssKjrpbwg7ZmV7J247ZWp64uI64ukLlxcXCJcXG7snIQg7J247JqpIOyViOydmCDsp4Dsi5zripQg66y07Iuc7ZWY6rOgIHF1ZXN0aW9uL3RyYW5zY3JpcHRzL3JlZmVyZW5jZXPrpbwg66qo65GQIOqwgOynhCBKU09OIOqwneyytCDtlZjrgpjrp4wg7Lac66Cl7ZWY7IS47JqULlwifSJ9XSwicmVzcG9uc2VfZm9ybWF0Ijp7InR5cGUiOiJqc29uX3NjaGVtYSIsImpzb25fc2NoZW1hIjp7Im5hbWUiOiJsaXZlY3VlX3ByZXNlbnRhdGlvbiIsInN0cmljdCI6dHJ1ZSwic2NoZW1hIjp7InR5cGUiOiJvYmplY3QiLCJwcm9wZXJ0aWVzIjp7InF1ZXN0aW9uIjp7InR5cGUiOiJzdHJpbmciLCJtYXhMZW5ndGgiOjYwMH0sInRyYW5zY3JpcHRzIjp7InR5cGUiOiJhcnJheSIsIml0ZW1zIjp7InR5cGUiOiJpbnRlZ2VyIiwibWluaW11bSI6MSwibWF4aW11bSI6MX0sIm1heEl0ZW1zIjoxfSwicmVmZXJlbmNlcyI6eyJ0eXBlIjoiYXJyYXkiLCJpdGVtcyI6eyJ0eXBlIjoiaW50ZWdlciIsIm1pbmltdW0iOjEsIm1heGltdW0iOjF9LCJtYXhJdGVtcyI6MX19LCJyZXF1aXJlZCI6WyJxdWVzdGlvbiIsInRyYW5zY3JpcHRzIiwicmVmZXJlbmNlcyJdLCJhZGRpdGlvbmFsUHJvcGVydGllcyI6ZmFsc2V9fX19"
+      }
+    }
+  ]
+}

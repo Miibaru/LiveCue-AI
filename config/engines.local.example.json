@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "stt": {
+    "provider": "openvino_whisper",
+    "model": "whisper-base",
+    "revision": "84fbe975a79a8c996fd32c036558f29e2db6670f",
+    "device": "GPU.0"
+  },
+  "llm": {
+    "provider": "llama_cpp_gemma",
+    "model": "gemma-4-E4B-qat-q4_0",
+    "revision": "4b4a2c1d584be7264f87aac328a1bc739ce81b6c",
+    "device": "Vulkan0"
+  }
+}

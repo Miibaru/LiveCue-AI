@@ -1,0 +1,7 @@
+# Windows batch files must use CRLF or cmd.exe can mis-parse goto labels
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Shell scripts run on Linux in the cloud
+*.sh text eol=lf
+# Bundled fonts are binary
+*.ttf binary

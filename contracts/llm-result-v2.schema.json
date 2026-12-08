@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:livecue:llm-result:v2",
+  "title": "Offline LLM contract v2 structural envelope",
+  "description": "Shape only. llm_contract.run must check trusted request identity, state, mode, sources and facts. Real-model grammar compatibility has not been tested.",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "const": 2,
+      "type": "integer"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "config_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "context_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "presentation",
+        "interview"
+      ]
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "question",
+        "direction",
+        "hold",
+        "clarify"
+      ]
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "easy",
+        "medium",
+        "hard",
+        "none"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 600
+    },
+    "transcript_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "source_id",
+          "revision",
+          "locator",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 4
+    },
+    "reference_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "source_id",
+          "revision",
+          "locator",
+          "quote"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 4
+    },
+    "star": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "experience_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "section": {
+                  "type": "string",
+                  "enum": [
+                    "situation",
+                    "task",
+                    "action",
+                    "result"
+                  ]
+                },
+                "fact_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "section",
+                "fact_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "experience_id",
+          "revision",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 4
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "related_reference_missing",
+          "insufficient_grounding",
+          "missing_experience_facts"
+        ]
+      },
+      "maxItems": 4,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "contract_version",
+    "request_id",
+    "session_id",
+    "config_revision",
+    "context_revision",
+    "mode",
+    "decision",
+    "difficulty",
+    "text",
+    "transcript_evidence",
+    "reference_evidence",
+    "star",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

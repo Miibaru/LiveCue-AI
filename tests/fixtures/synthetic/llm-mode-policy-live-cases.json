@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "contains_user_data": false,
+  "max_cases": 4,
+  "cases": [
+    {
+      "id": "p1",
+      "purpose": "발언과 관련 자료가 있는 medium 질문",
+      "request": {
+        "session_id": "session-mode-v1",
+        "config_revision": 8,
+        "context_revision": 1,
+        "request_id": "mode-v1-p1",
+        "mode": "presentation",
+        "instruction": "급수 시작과 중지 기준의 관계를 묻는 질문 하나를 만드세요.",
+        "sources": [
+          {
+            "source_id": "water-s1",
+            "revision": 4,
+            "kind": "transcript",
+            "locator": "00:10-00:18",
+            "text": "가상 화분은 수위가 십오 센티미터보다 낮으면 급수를 시작하고 이십 센티미터에서 멈춥니다.",
+            "final": true
+          },
+          {
+            "source_id": "water-r1",
+            "revision": 2,
+            "kind": "reference",
+            "locator": "page:2,paragraph:1",
+            "text": "급수 장치의 하한은 십오 센티미터이고 상한은 이십 센티미터이다. 두 기준 사이에서는 직전 작동 상태를 유지한다."
+          }
+        ],
+        "difficulty": "medium"
+      }
+    },
+    {
+      "id": "p2",
+      "purpose": "참고자료 없는 hard 질문과 부족 표시",
+      "request": {
+        "session_id": "session-mode-v1",
+        "config_revision": 8,
+        "context_revision": 1,
+        "request_id": "mode-v1-p2",
+        "mode": "presentation",
+        "instruction": "연속 측정 조건이 오작동을 줄일 수 있는 이유와 한계를 묻는 질문 하나를 만드세요.",
+        "sources": [
+          {
+            "source_id": "alarm-s1",
+            "revision": 1,
+            "kind": "transcript",
+            "locator": "00:22-00:29",
+            "text": "가상 점검기는 센서 값이 두 번 연속 기준을 넘으면 알림을 보냅니다. 한 번만 넘은 값은 알림에서 제외합니다.",
+            "final": true
+          }
+        ],
+        "difficulty": "hard"
+      }
+    },
+    {
+      "id": "i1",
+      "purpose": "행동 사실 기반 면접 방향, 새 성과 금지",
+      "request": {
+        "session_id": "session-mode-v1",
+        "config_revision": 8,
+        "context_revision": 1,
+        "request_id": "mode-v1-i1",
+        "mode": "interview",
+        "instruction": "반납 오류를 재현하고 수정한 경험으로 답변 방향을 보여 주세요.",
+        "sources": [
+          {
+            "source_id": "library-e1",
+            "revision": 2,
+            "kind": "experience",
+            "locator": "experience:library-e1",
+            "text": "가상 도서 대여 서비스에서 팀원으로 반납 처리를 맡았다. 반납 후 재고가 갱신되지 않는 오류를 재현하고 저장 순서를 수정했다.",
+            "user_confirmed": true,
+            "facts": [
+              {
+                "fact_id": "background",
+                "section": "situation",
+                "start": 0,
+                "end": 31,
+                "tags": [
+                  "role:member"
+                ]
+              },
+              {
+                "fact_id": "restore",
+                "section": "action",
+                "start": 32,
+                "end": 70,
+                "tags": [
+                  "topic:recovery"
+                ]
+              }
+            ]
+          }
+        ],
+        "difficulty": "none",
+        "question_confirmed": true,
+        "selection_confirmed": true,
+        "selected_experience_ids": [
+          "library-e1"
+        ],
+        "required_tags": [
+          "topic:recovery"
+        ]
+      }
+    },
+    {
+      "id": "i2",
+      "purpose": "등록 수치 사실과 행동 선택, 무관 사실 제외",
+      "request": {
+        "session_id": "session-mode-v1",
+        "config_revision": 8,
+        "context_revision": 1,
+        "request_id": "mode-v1-i2",
+        "mode": "interview",
+        "instruction": "재현 건수와 오류 수정 행동을 포함해 답변 방향을 보여 주세요.",
+        "sources": [
+          {
+            "source_id": "library-e1",
+            "revision": 3,
+            "kind": "experience",
+            "locator": "experience:library-e1",
+            "text": "가상 도서 대여 서비스에서 팀원으로 반납 처리를 맡았다. 반납 후 재고가 갱신되지 않는 오류를 재현하고 저장 순서를 수정했다. 합성 테스트에서 재고 오류 여섯 건을 재현했다. 테스트 문서의 제목을 정리했다.",
+            "user_confirmed": true,
+            "facts": [
+              {
+                "fact_id": "background",
+                "section": "situation",
+                "start": 0,
+                "end": 31,
+                "tags": [
+                  "role:member"
+                ]
+              },
+              {
+                "fact_id": "restore",
+                "section": "action",
+                "start": 32,
+                "end": 70,
+                "tags": [
+                  "topic:recovery"
+                ]
+              },
+              {
+                "fact_id": "checks",
+                "section": "result",
+                "start": 71,
+                "end": 97,
+                "tags": [
+                  "metric:verified"
+                ]
+              },
+              {
+                "fact_id": "meeting",
+                "section": "task",
+                "start": 98,
+                "end": 115,
+                "tags": [
+                  "topic:documentation"
+                ]
+              }
+            ]
+          }
+        ],
+        "difficulty": "none",
+        "question_confirmed": true,
+        "selection_confirmed": true,
+        "selected_experience_ids": [
+          "library-e1"
+        ],
+        "required_tags": [
+          "topic:recovery",
+          "metric:verified"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "area": "evidence",
+  "source_sha256": "7596d8d19e1f8911cbe6eb821768d24e2de9db0752f31107d0aa02c051248b85",
+  "generator_sha256": "ac097443cbace1e717b31f5c829bc1a99ec9aaa0397b4fccecc1649381f37af8",
+  "cases": [
+    {
+      "name": "grounded",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJwcmVzZW50YXRpb24iLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6InF1ZXN0aW9uIiwiZGlmZmljdWx0eSI6Im1lZGl1bSIsInRleHQiOiLslrTrlrvqsowg7ZmV7J247ZaI64KY7JqUPyIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOlt7InNvdXJjZV9pZCI6InNwZWVjaCIsInJldmlzaW9uIjoxLCJsb2NhdG9yIjoic3ludGhldGljOnNwZWVjaCIsInF1b3RlIjoi7ZWp7ISxIOyEpOqzhOydmCDsspjrpqwg7KO86riw64qUIDEw7LSI7J6F64uI64ukLiJ9XSwicmVmZXJlbmNlX2V2aWRlbmNlIjpbXSwic3RhciI6W10sImxpbWl0YXRpb25zIjpbInJlbGF0ZWRfcmVmZXJlbmNlX21pc3NpbmciXX0="
+      },
+      "expected": {
+        "status": "draft",
+        "reasons": [],
+        "provider_called": true,
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "text": "어떻게 확인했나요?",
+          "difficulty": "medium",
+          "transcript_evidence": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "locator": "synthetic:speech",
+              "quote": "합성 설계의 처리 주기는 10초입니다."
+            }
+          ],
+          "reference_evidence": [],
+          "limitations": [
+            "related_reference_missing"
+          ],
+          "review_required": true,
+          "review_reason": "Question meaning and difficulty are not proven by structural checks."
+        }
+      }
+    },
+    {
+      "name": "wrong_source_id",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJwcmVzZW50YXRpb24iLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6InF1ZXN0aW9uIiwiZGlmZmljdWx0eSI6Im1lZGl1bSIsInRleHQiOiLslrTrlrvqsowg7ZmV7J247ZaI64KY7JqUPyIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOlt7InNvdXJjZV9pZCI6Im1pc3NpbmciLCJyZXZpc2lvbiI6MSwibG9jYXRvciI6InN5bnRoZXRpYzpzcGVlY2giLCJxdW90ZSI6Iu2VqeyEsSDshKTqs4TsnZgg7LKY66asIOyjvOq4sOuKlCAxMOy0iOyeheuLiOuLpC4ifV0sInJlZmVyZW5jZV9ldmlkZW5jZSI6W10sInN0YXIiOltdLCJsaW1pdGF0aW9ucyI6WyJyZWxhdGVkX3JlZmVyZW5jZV9taXNzaW5nIl19"
+      },
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "evidence_source"
+        ],
+        "provider_called": true,
+        "card": null
+      }
+    },
+    {
+      "name": "wrong_revision",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJwcmVzZW50YXRpb24iLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6InF1ZXN0aW9uIiwiZGlmZmljdWx0eSI6Im1lZGl1bSIsInRleHQiOiLslrTrlrvqsowg7ZmV7J247ZaI64KY7JqUPyIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOlt7InNvdXJjZV9pZCI6InNwZWVjaCIsInJldmlzaW9uIjoyLCJsb2NhdG9yIjoic3ludGhldGljOnNwZWVjaCIsInF1b3RlIjoi7ZWp7ISxIOyEpOqzhOydmCDsspjrpqwg7KO86riw64qUIDEw7LSI7J6F64uI64ukLiJ9XSwicmVmZXJlbmNlX2V2aWRlbmNlIjpbXSwic3RhciI6W10sImxpbWl0YXRpb25zIjpbInJlbGF0ZWRfcmVmZXJlbmNlX21pc3NpbmciXX0="
+      },
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "evidence_revision_or_quote"
+        ],
+        "provider_called": true,
+        "card": null
+      }
+    },
+    {
+      "name": "wrong_locator",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJwcmVzZW50YXRpb24iLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6InF1ZXN0aW9uIiwiZGlmZmljdWx0eSI6Im1lZGl1bSIsInRleHQiOiLslrTrlrvqsowg7ZmV7J247ZaI64KY7JqUPyIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOlt7InNvdXJjZV9pZCI6InNwZWVjaCIsInJldmlzaW9uIjoxLCJsb2NhdG9yIjoid3JvbmciLCJxdW90ZSI6Iu2VqeyEsSDshKTqs4TsnZgg7LKY66asIOyjvOq4sOuKlCAxMOy0iOyeheuLiOuLpC4ifV0sInJlZmVyZW5jZV9ldmlkZW5jZSI6W10sInN0YXIiOltdLCJsaW1pdGF0aW9ucyI6WyJyZWxhdGVkX3JlZmVyZW5jZV9taXNzaW5nIl19"
+      },
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "evidence_revision_or_quote"
+        ],
+        "provider_called": true,
+        "card": null
+      }
+    },
+    {
+      "name": "wrong_quote",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJwcmVzZW50YXRpb24iLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6InF1ZXN0aW9uIiwiZGlmZmljdWx0eSI6Im1lZGl1bSIsInRleHQiOiLslrTrlrvqsowg7ZmV7J247ZaI64KY7JqUPyIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOlt7InNvdXJjZV9pZCI6InNwZWVjaCIsInJldmlzaW9uIjoxLCJsb2NhdG9yIjoic3ludGhldGljOnNwZWVjaCIsInF1b3RlIjoi7JeG64qUIOybkOusuCJ9XSwicmVmZXJlbmNlX2V2aWRlbmNlIjpbXSwic3RhciI6W10sImxpbWl0YXRpb25zIjpbInJlbGF0ZWRfcmVmZXJlbmNlX21pc3NpbmciXX0="
+      },
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "evidence_revision_or_quote"
+        ],
+        "provider_called": true,
+        "card": null
+      }
+    },
+    {
+      "name": "duplicate_evidence",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJwcmVzZW50YXRpb24iLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6InF1ZXN0aW9uIiwiZGlmZmljdWx0eSI6Im1lZGl1bSIsInRleHQiOiLslrTrlrvqsowg7ZmV7J247ZaI64KY7JqUPyIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOlt7InNvdXJjZV9pZCI6InNwZWVjaCIsInJldmlzaW9uIjoxLCJsb2NhdG9yIjoic3ludGhldGljOnNwZWVjaCIsInF1b3RlIjoi7ZWp7ISxIOyEpOqzhOydmCDsspjrpqwg7KO86riw64qUIDEw7LSI7J6F64uI64ukLiJ9LHsic291cmNlX2lkIjoic3BlZWNoIiwicmV2aXNpb24iOjEsImxvY2F0b3IiOiJzeW50aGV0aWM6c3BlZWNoIiwicXVvdGUiOiLtlanshLEg7ISk6rOE7J2YIOyymOumrCDso7zquLDripQgMTDstIjsnoXri4jri6QuIn1dLCJyZWZlcmVuY2VfZXZpZGVuY2UiOltdLCJzdGFyIjpbXSwibGltaXRhdGlvbnMiOlsicmVsYXRlZF9yZWZlcmVuY2VfbWlzc2luZyJdfQ=="
+      },
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "duplicate_evidence"
+        ],
+        "provider_called": true,
+        "card": null
+      }
+    },
+    {
+      "name": "stale_context",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "presentation",
+          "instruction": "합성 설계",
+          "sources": [
+            {
+              "source_id": "speech",
+              "revision": 1,
+              "kind": "transcript",
+              "locator": "synthetic:speech",
+              "text": "합성 설계의 처리 주기는 10초입니다.",
+              "final": true,
+              "review_required": false,
+              "user_confirmed": false,
+              "facts": []
+            }
+          ],
+          "difficulty": "medium",
+          "question_confirmed": false,
+          "selection_confirmed": false,
+          "selected_experience_ids": [],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjIsIm1vZGUiOiJwcmVzZW50YXRpb24iLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6InF1ZXN0aW9uIiwiZGlmZmljdWx0eSI6Im1lZGl1bSIsInRleHQiOiLslrTrlrvqsowg7ZmV7J247ZaI64KY7JqUPyIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOlt7InNvdXJjZV9pZCI6InNwZWVjaCIsInJldmlzaW9uIjoxLCJsb2NhdG9yIjoic3ludGhldGljOnNwZWVjaCIsInF1b3RlIjoi7ZWp7ISxIOyEpOqzhOydmCDsspjrpqwg7KO86riw64qUIDEw7LSI7J6F64uI64ukLiJ9XSwicmVmZXJlbmNlX2V2aWRlbmNlIjpbXSwic3RhciI6W10sImxpbWl0YXRpb25zIjpbInJlbGF0ZWRfcmVmZXJlbmNlX21pc3NpbmciXX0="
+      },
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "response_identity"
+        ],
+        "provider_called": true,
+        "card": null
+      }
+    },
+    {
+      "name": "registered_fact",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "instruction": "맡은 행동을 설명해 주세요.",
+          "sources": [
+            {
+              "source_id": "experience",
+              "revision": 1,
+              "kind": "experience",
+              "locator": "synthetic:experience",
+              "text": "합성 점검을 수행했습니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": true,
+              "facts": [
+                {
+                  "fact_id": "action",
+                  "section": "action",
+                  "start": 0,
+                  "end": 14,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "difficulty": "none",
+          "question_confirmed": true,
+          "selection_confirmed": true,
+          "selected_experience_ids": [
+            "experience"
+          ],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJpbnRlcnZpZXciLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6ImRpcmVjdGlvbiIsImRpZmZpY3VsdHkiOiJub25lIiwidGV4dCI6IiIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOltdLCJyZWZlcmVuY2VfZXZpZGVuY2UiOltdLCJzdGFyIjpbeyJleHBlcmllbmNlX2lkIjoiZXhwZXJpZW5jZSIsInJldmlzaW9uIjoxLCJpdGVtcyI6W3sic2VjdGlvbiI6ImFjdGlvbiIsImZhY3RfaWQiOiJhY3Rpb24ifV19XSwibGltaXRhdGlvbnMiOltdfQ=="
+      },
+      "expected": {
+        "status": "draft",
+        "reasons": [],
+        "provider_called": true,
+        "card": {
+          "contract_version": 2,
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "experiences": [
+            {
+              "experience_id": "experience",
+              "items": [
+                {
+                  "section": "action",
+                  "text": "합성 점검을 수행했습니다.",
+                  "source_id": "experience",
+                  "revision": 1,
+                  "fact_id": "action",
+                  "locator": "synthetic:experience",
+                  "start": 0,
+                  "end": 14,
+                  "offset_unit": "unicode_codepoint"
+                }
+              ],
+              "missing_sections": [
+                "result",
+                "situation",
+                "task"
+              ]
+            }
+          ],
+          "review_required": true,
+          "review_reason": "Registered excerpts only; relevance still requires user review."
+        }
+      }
+    },
+    {
+      "name": "unregistered_fact",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "instruction": "맡은 행동을 설명해 주세요.",
+          "sources": [
+            {
+              "source_id": "experience",
+              "revision": 1,
+              "kind": "experience",
+              "locator": "synthetic:experience",
+              "text": "합성 점검을 수행했습니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": true,
+              "facts": [
+                {
+                  "fact_id": "action",
+                  "section": "action",
+                  "start": 0,
+                  "end": 14,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "difficulty": "none",
+          "question_confirmed": true,
+          "selection_confirmed": true,
+          "selected_experience_ids": [
+            "experience"
+          ],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJpbnRlcnZpZXciLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6ImRpcmVjdGlvbiIsImRpZmZpY3VsdHkiOiJub25lIiwidGV4dCI6IiIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOltdLCJyZWZlcmVuY2VfZXZpZGVuY2UiOltdLCJzdGFyIjpbeyJleHBlcmllbmNlX2lkIjoiZXhwZXJpZW5jZSIsInJldmlzaW9uIjoxLCJpdGVtcyI6W3sic2VjdGlvbiI6ImFjdGlvbiIsImZhY3RfaWQiOiJub3RfcmVnaXN0ZXJlZCJ9XX1dLCJsaW1pdGF0aW9ucyI6W119"
+      },
+      "expected": {
+        "status": "rejected",
+        "reasons": [
+          "star_fact"
+        ],
+        "provider_called": true,
+        "card": null
+      }
+    },
+    {
+      "name": "unconfirmed_selection",
+      "source_function": "backend.livecue.domain.generation_contract.validate_output",
+      "generation_commit": "0842708a9955379f3c95f95c4166e44318781eb8",
+      "input": {
+        "request": {
+          "request_id": "vector-request",
+          "session_id": "vector-session",
+          "config_revision": 1,
+          "context_revision": 1,
+          "mode": "interview",
+          "instruction": "맡은 행동을 설명해 주세요.",
+          "sources": [
+            {
+              "source_id": "experience",
+              "revision": 1,
+              "kind": "experience",
+              "locator": "synthetic:experience",
+              "text": "합성 점검을 수행했습니다.",
+              "final": false,
+              "review_required": false,
+              "user_confirmed": true,
+              "facts": [
+                {
+                  "fact_id": "action",
+                  "section": "action",
+                  "start": 0,
+                  "end": 14,
+                  "tags": []
+                }
+              ]
+            }
+          ],
+          "difficulty": "none",
+          "question_confirmed": true,
+          "selection_confirmed": false,
+          "selected_experience_ids": [
+            "experience"
+          ],
+          "required_tags": []
+        },
+        "body_base64": "eyJyZXF1ZXN0X2lkIjoidmVjdG9yLXJlcXVlc3QiLCJzZXNzaW9uX2lkIjoidmVjdG9yLXNlc3Npb24iLCJjb25maWdfcmV2aXNpb24iOjEsImNvbnRleHRfcmV2aXNpb24iOjEsIm1vZGUiOiJpbnRlcnZpZXciLCJjb250cmFjdF92ZXJzaW9uIjoyLCJkZWNpc2lvbiI6ImRpcmVjdGlvbiIsImRpZmZpY3VsdHkiOiJub25lIiwidGV4dCI6IiIsInRyYW5zY3JpcHRfZXZpZGVuY2UiOltdLCJyZWZlcmVuY2VfZXZpZGVuY2UiOltdLCJzdGFyIjpbeyJleHBlcmllbmNlX2lkIjoiZXhwZXJpZW5jZSIsInJldmlzaW9uIjoxLCJpdGVtcyI6W3sic2VjdGlvbiI6ImFjdGlvbiIsImZhY3RfaWQiOiJhY3Rpb24ifV19XSwibGltaXRhdGlvbnMiOltdfQ=="
+      },
+      "expected": {
+        "status": "clarify",
+        "reasons": [
+          "experience_selection_required"
+        ],
+        "provider_called": false,
+        "card": null
+      }
+    }
+  ]
+}

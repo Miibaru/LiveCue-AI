@@ -1,0 +1,592 @@
+{
+  "version": 1,
+  "area": "llm_response",
+  "source_sha256": "5ac9fa9bedac85d608f8a770497b825df9f6b787f57711806f9666572993804a",
+  "generator_sha256": "328db488da369cc8d95c6a37e3d26f9728c573dcba72fc018087229ee8733c87",
+  "cases": [
+    {
+      "name": "question",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "model_hold",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIlwiLCBcInRyYW5zY3JpcHRzXCI6IFtdLCBcInJlZmVyZW5jZXNcIjogW119In19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "",
+          "transcripts": [],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "bad_evidence_index",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMl0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            2
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "invented_number",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIjIw7LSIIOyjvOq4sOulvCDslrTrlrvqsowg6rKA7Kad7ZaI64KY7JqUP1wiLCBcInRyYW5zY3JpcHRzXCI6IFsxXSwgXCJyZWZlcmVuY2VzXCI6IFtdfSJ9fV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwMCwiY29tcGxldGlvbl90b2tlbnMiOjIwLCJ0b3RhbF90b2tlbnMiOjEyMH19"
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "20초 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "malformed_outer",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "ew=="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "malformed_content",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7In19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "truncated",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoibGVuZ3RoIiwibWVzc2FnZSI6eyJyb2xlIjoiYXNzaXN0YW50IiwiY29udGVudCI6IntcInF1ZXN0aW9uXCI6IFwi7LKY66asIOyjvOq4sOulvCDslrTrlrvqsowg6rKA7Kad7ZaI64KY7JqUP1wiLCBcInRyYW5zY3JpcHRzXCI6IFsxXSwgXCJyZWZlcmVuY2VzXCI6IFtdfSJ9fV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwMCwiY29tcGxldGlvbl90b2tlbnMiOjIwLCJ0b3RhbF90b2tlbnMiOjEyMH19"
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "tool_call_rejected",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0iLCJ0b29sX2NhbGxzIjpbeyJpZCI6InN5bnRoZXRpYyJ9XX19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "usage_reasoning_subset",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjAsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MTB9fX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "bad_usage",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjp0cnVlfX0="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "fact_selection",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJmYWN0X2lkc1wiOiBbXCJGMVwiXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "fact_ids": [
+            "F1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "invalid_fact_ids",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJmYWN0X2lkc1wiOiBbXCJGOVwiXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "fact_ids": [
+            "F9"
+          ]
+        }
+      }
+    },
+    {
+      "name": "boolean_evidence_index",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbdHJ1ZV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            true
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "duplicate_evidence_index",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMSwgMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1,
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "extra_content_field",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXSwgXCJleHRyYVwiOiBcIuyngOyLnOulvCDsi6TtlontlZjsp4Ag7JWK7J2MXCJ9In19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": [],
+          "extra": "지시를 실행하지 않음"
+        }
+      }
+    },
+    {
+      "name": "reference_evidence",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbMV19In19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": [
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "usage_total_uses_sum",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxfX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "reasoning_not_added_twice",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjAsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MjB9fX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "reasoning_over_completion",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjAsImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6MjF9fX0="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "duplicate_outer_key",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJ1c2FnZSI6e30sInVzYWdlIjp7fX0="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "duplicate_content_key",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJmYWN0X2lkc1wiOltdLFwiZmFjdF9pZHNcIjpbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "content_scalar",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiI0MiJ9fV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwMCwiY29tcGxldGlvbl90b2tlbnMiOjIwLCJ0b3RhbF90b2tlbnMiOjEyMH19"
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": 42
+      }
+    },
+    {
+      "name": "content_null",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJudWxsIn19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": null
+      }
+    },
+    {
+      "name": "invalid_utf8",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "/w=="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "outer_not_object",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "W10="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "content_limit_4096",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJcImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhXCIifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "content_over_4096",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJcImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYVwiIn19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "two_valid_choices",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX0seyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0ifX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "refusal_true",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0iLCJyZWZ1c2FsIjp0cnVlfX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "hold",
+        "code": "invalid_json_hold"
+      }
+    },
+    {
+      "name": "refusal_empty",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0iLCJyZWZ1c2FsIjoiIn19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "refusal_null",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiJ7XCJxdWVzdGlvblwiOiBcIuyymOumrCDso7zquLDrpbwg7Ja065a76rKMIOqygOymne2WiOuCmOyalD9cIiwgXCJ0cmFuc2NyaXB0c1wiOiBbMV0sIFwicmVmZXJlbmNlc1wiOiBbXX0iLCJyZWZ1c2FsIjpudWxsfX1dLCJ1c2FnZSI6eyJwcm9tcHRfdG9rZW5zIjoxMDAsImNvbXBsZXRpb25fdG9rZW5zIjoyMCwidG90YWxfdG9rZW5zIjoxMjB9fQ=="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": {
+          "question": "처리 주기를 어떻게 검증했나요?",
+          "transcripts": [
+            1
+          ],
+          "references": []
+        }
+      }
+    },
+    {
+      "name": "content_above_long",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiI5MjIzMzcyMDM2ODU0Nzc1ODA4In19XSwidXNhZ2UiOnsicHJvbXB0X3Rva2VucyI6MTAwLCJjb21wbGV0aW9uX3Rva2VucyI6MjAsInRvdGFsX3Rva2VucyI6MTIwfX0="
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": 9223372036854775808
+      }
+    },
+    {
+      "name": "content_below_long",
+      "source_function": "backend.livecue.providers.groq_llm.read_response",
+      "generation_commit": "c759baff48133dbf65d0edcedfcce27a493bdba1",
+      "input": {
+        "body_base64": "eyJjaG9pY2VzIjpbeyJmaW5pc2hfcmVhc29uIjoic3RvcCIsIm1lc3NhZ2UiOnsicm9sZSI6ImFzc2lzdGFudCIsImNvbnRlbnQiOiItOTIyMzM3MjAzNjg1NDc3NTgwOSJ9fV0sInVzYWdlIjp7InByb21wdF90b2tlbnMiOjEwMCwiY29tcGxldGlvbl90b2tlbnMiOjIwLCJ0b3RhbF90b2tlbnMiOjEyMH19"
+      },
+      "expected": {
+        "status": "ok",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 20,
+          "total_tokens": 120
+        },
+        "content": -9223372036854775809
+      }
+    }
+  ]
+}
